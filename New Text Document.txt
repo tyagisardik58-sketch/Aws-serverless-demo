@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Lambda & API Gateway Serverless API</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 680px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #232f3e;
+      color: #ffffff;
+    }
+    button:hover {
+      background: #37475a;
+    }
+    pre {
+      text-align: left;
+      background: #f4f6f8;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Serverless API Demo</h1>
+  <p>Frontend calling AWS API Gateway (HTTP API) + AWS Lambda.</p>
+  <button onclick="callApi()">Call Serverless API</button>
+  <pre id="output">Click the button to fetch response from AWS Lambda...</pre>
+
+  <script>
+    const API_URL = "https://b1xjnpjzk2.execute-api.ap-south-1.amazonaws.com/hello";
+
+    async function callApi() {
+      const output = document.getElementById("output");
+      output.textContent = "Loading...";
+      try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        output.textContent = "Error: " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
